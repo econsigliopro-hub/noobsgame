@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Les Vrais Noobs</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Fix 100vh on iOS
+    document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+    window.addEventListener('resize', () => {
+      document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+    });
+  </script>
+</head>
+<body class="theme-neon">
+  <div id="bg-watermark"></div>
+
+  <!-- Splash -->
+  <section id="page-splash" class="page center">
+    <div class="splash-content">
+      <img src="logo.png" alt="Les Vrais Noobs" class="splash-logo" />
+      <h1 class="title">Les Vrais Noobs</h1>
+      <p class="subtitle">Party game ultime</p>
+      <div class="loader"></div>
+    </div>
+  </section>
+
+  <!-- Top bar -->
+  <header id="topbar" class="topbar hidden">
+    <div class="left">
+      <button id="btn-back" class="btn ghost">◀</button>
+    </div>
+    <div class="center">
+      <span id="topbar-title">Les Vrais Noobs</span>
+    </div>
+    <div class="right">
+      <select id="theme-select" aria-label="Thème">
+        <option value="neon">Néon</option>
+        <option value="tropical">Tropical</option>
+        <option value="gold">Gold</option>
+      </select>
+      <button id="btn-sound" class="btn ghost" aria-label="Son">🔊</button>
+    </div>
+  </header>
+
+  <!-- Players -->
+  <section id="page-players" class="page hidden">
+    <h2>Ajoute les joueurs</h2>
+    <form id="player-form" class="row">
+      <input id="player-name" type="text" placeholder="Prénom ou pseudo" maxlength="16" />
+      <select id="player-emoji">
+        <option>😀</option><option>😎</option><option>🎉</option><option>🔥</option><option>🍹</option><option>💃</option><option>🕺</option><option>👑</option><option>🦄</option><option>🧨</option>
+      </select>
+      <button type="submit" class="btn">Ajouter</button>
+    </form>
+    <div id="players-list" class="chips"></div>
+    <div class="cta">
+      <button id="btn-players-next" class="btn primary">Continuer</button>
+    </div>
+  </section>
+
+  <!-- Intensity -->
+  <section id="page-intensity" class="page hidden">
+    <h2>Choisis l'intensité</h2>
+    <div class="grid-3">
+      <button class="card-select" data-intensity="soft">Soft 🌸</button>
+      <button class="card-select" data-intensity="hot">Hot 🔥</button>
+      <button class="card-select" data-intensity="ultra">Ultra Spicy 💥</button>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section id="page-games" class="page hidden">
+    <h2>Sélectionne un mini‑jeu</h2>
+    <div class="grid-2">
+      <button class="tile" data-game="truth-dare">Action ou Vérité 🎭</button>
+      <button class="tile" data-game="purple">Purple 🟣</button>
+      <button class="tile" data-game="rps">Pierre‑Feuille‑Ciseaux ✊✋✌️</button>
+      <button class="tile" data-game="whocould">Qui pourrait… 🤔</button>
+      <button class="tile" data-game="quiz">Quiz d’équipe 🧠</button>
+      <button class="tile" data-game="bottle">Bouteille 🍾</button>
+    </div>
+  </section>
+
+  <!-- Board -->
+  <section id="page-board" class="page hidden">
+    <div class="board-header">
+      <div id="current-mode" class="badge">Mode</div>
+      <div id="current-intensity" class="badge">Intensité</div>
+      <div id="score" class="badge">Score: <span id="score-val">0</span></div>
+    </div>
+    <div id="game-container" class="board-body"></div>
+    <div class="board-actions">
+      <button id="btn-home" class="btn ghost">Accueil</button>
+    </div>
+  </section>
+
+  <template id="tpl-card">
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="flip-face front">?</div>
+        <div class="flip-face back"><span class="card-text"></span></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-playing-card">
+    <div class="playing-card">
+      <div class="pcorner tl"></div>
+      <div class="pcorner br"></div>
+      <div class="pcenter"></div>
+    </div>
+  </template>
+
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
